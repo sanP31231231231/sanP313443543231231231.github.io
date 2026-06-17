@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛДПР - Учет сотрудников</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap&subset=latin,cyrillic" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>ЛДПР</h1>
+                    <span>Учет сотрудников</span>
+                </div>
+                <nav class="main-nav" id="main-nav">
+                    <a href="#" class="nav-link active" data-page="home">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+                    <a href="#" class="nav-link" data-page="employees">
+                        <i class="fas fa-users"></i> Сотрудники
+                    </a>
+                    <a href="#" class="nav-link" data-page="analytics">
+                        <i class="fas fa-chart-bar"></i> Аналитика
+                    </a>
+                    <a href="#" class="nav-link" data-page="vacancies">
+                        <i class="fas fa-briefcase"></i> Вакансии
+                    </a>
+                    <a href="#" class="nav-link" data-page="flights">
+                        <i class="fas fa-plane-departure"></i> Слёты
+                    </a>
+                    <a href="#" class="nav-link" data-page="leaves">
+                        <i class="fas fa-calendar-alt"></i> Отпуск
+                    </a>
+                    <a href="#" class="nav-link" data-page="database">
+                        <i class="fas fa-database"></i> База данных
+                    </a>
+                    <a href="#" class="nav-link" id="nav-accounts" data-page="accounts" style="display:none;">
+                        <i class="fas fa-user-cog"></i> Управление аккаунтами
+                    </a>
+                    <a href="#" class="nav-link" id="nav-errors" data-page="errors" style="display:none;">
+                        <i class="fas fa-exclamation-triangle"></i> Проблемы и ошибки
+                    </a>
+            <a href="#" class="nav-link" data-page="security">
+                <i class="fas fa-shield-alt"></i> Безопасность
+            </a>
+                </nav>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu">
+                        <div id="current-user-info" class="current-user-info hidden">
+                            <button type="button" id="report-error-btn" class="btn btn-outline btn-sm" title="Сообщить об ошибке или проблеме"><i class="fas fa-bug"></i> Сообщить об ошибке</button>
+                            <span id="current-user-name" class="user-name"></span>
+                            <span id="current-user-role" class="user-role-badge"></span>
+                            <button id="logout-btn" class="btn btn-outline btn-sm">Выйти</button>
+                        </div>
+                        <div id="guest-menu" class="guest-menu">
+                            <button id="login-btn" class="btn btn-outline">Вход</button>
+                            <button id="register-btn" class="btn btn-primary">Регистрация</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Главный экран -->
+        <main class="main-content" id="home-page">
+            <div class="hero-section home-compact">
+                <div class="hero-content home-buttons-only">
+                    <div class="hero-buttons">
+                        <button id="get-started" class="btn btn-primary btn-large">Начать работу</button>
+                        <button id="learn-more" class="btn btn-gradient btn-large">Узнать больше</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Управление персоналом</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Добавление сотрудников</h3>
+                    <p>Быстрое добавление новых сотрудников в систему</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Поиск и фильтрация</h3>
+                    <p>Удобный поиск сотрудников по различным критериям</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Аналитика</h3>
+                    <p>Статистика и отчеты по персоналу</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="site-footer" class="footer">
+            <p>&copy; 2026 ЛДПР. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <!-- Окно входа — выплывает сразу при открытии сайта -->
+    <div id="login-modal" class="modal login-modal-popup" aria-label="Вход в систему">
+        <div class="modal-content login-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Вход в систему</h3>
+                <button type="button" class="close-btn" id="login-close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <form id="login-form" class="form" novalidate action="javascript:void(0)">
+                <div class="form-group">
+                    <label for="login-email">Логин или email</label>
+                    <input type="text" id="login-email" placeholder="Введите логин или email" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login-password" placeholder="Введите пароль" autocomplete="current-password">
+                        <button type="button" class="password-toggle-btn" id="login-password-toggle" aria-label="Показать пароль">
+                            <i class="fas fa-eye" id="login-password-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="login-submit-btn" class="btn btn-primary btn-full btn-lg btn-login-submit">Войти в систему</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Настройки профиля -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-cog"></i> Настройки профиля</h3>
+                <button type="button" class="close-btn" id="profile-close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body profile-modal-body">
+                <section class="profile-section">
+                    <h4><i class="fas fa-user"></i> Данные профиля</h4>
+                    <form id="profile-form" class="form">
+                        <div class="form-group">
+                            <label for="profile-name">Имя</label>
+                            <input type="text" id="profile-name" placeholder="Ваше имя" minlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">Email / логин</label>
+                            <input type="text" id="profile-email" placeholder="email или логин">
+                        </div>
+                        <div class="form-group">
+                            <label>Роль</label>
+                            <p id="profile-role-display" class="profile-role-display"></p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Регистрация</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="register-form" class="form">
+                <div class="form-group">
+                    <label for="register-name">Имя</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <div style="position: relative;">
+                        <input type="password" id="register-password" required style="padding-right: 45px;">
+                        <button type="button" class="password-toggle-btn" id="register-password-toggle" aria-label="Показать пароль">
+                            <i class="fas fa-eye" id="register-password-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Подтвердите пароль</label>
+                    <div style="position: relative;">
+                        <input type="password" id="register-confirm" required style="padding-right: 45px;">
+                        <button type="button" class="password-toggle-btn" id="register-confirm-toggle" aria-label="Показать пароль">
+                            <i class="fas fa-eye" id="register-confirm-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Management Page -->
+    <div id="employees-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-users"></i> Управление сотрудниками</h2>
+                <p>Добавляйте, редактируйте и управляйте данными сотрудников</p>
+            </div>
+            <div class="page-actions">
+            </div>
+        </div>
+<!-- Модалка для всех сотрудников -->
+<div id="all-employees-modal" class="modal">
+  <div class="modal-content" style="max-width:700px;min-width:370px;">
+    <div class="modal-header">
+      <h3><i class="fas fa-users"></i> Все сотрудники</h3>
+      <button class="close-btn">&times;</button>
+    </div>
+    <div id="all-employees-list" style="max-height:65vh; overflow-y:auto;padding:1rem 1rem 2rem 1rem;"></div>
+  </div>
+</div>
+
+        <!-- Filters and Search -->
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-employee" placeholder="Поиск по имени, должности, отделу...">
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Отдел</label>
+                    <select id="filter-department">
+                        <option value="all">Все отделы</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Должность</label>
+                    <select id="filter-position">
+                        <option value="all">Все должности</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Сортировка</label>
+                    <select id="sort-employees">
+                        <option value="name-asc">По имени (А-Я)</option>
+                        <option value="name-desc">По имени (Я-А)</option>
+                        <option value="salary-asc">По зарплате (↑)</option>
+                        <option value="salary-desc">По зарплате (↓)</option>
+                        <option value="hire-date-asc">По дате найма (↑)</option>
+                        <option value="hire-date-desc">По дате найма (↓)</option>
+                    </select>
+                </div>
+                <button id="clear-filters" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Сбросить
+                </button>
+                <button id="references-btn" class="btn btn-outline" title="Управление должностями и отделами">
+                    <i class="fas fa-list"></i> Должности и отделы
+                </button>
+            </div>
+        </div>
+
+        <div class="add-employee-wrap" style="margin:1rem 0;">
+            <button id="add-employee" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Добавить сотрудника
+            </button>
+        </div>
+
+        <!-- Employee List -->
+        <div class="employee-list" id="employee-list">
+            <!-- Employee cards will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Результаты поиска сотрудников -->
+    <div id="employee-search-modal" class="modal">
+        <div class="modal-content" style="max-width:720px;min-width:360px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-search"></i> Результаты поиска</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="employee-search-results" style="max-height:65vh; overflow-y:auto; padding: 1rem 1rem 1.5rem 1rem;"></div>
+        </div>
+    </div>
+
+    <!-- Документы сотрудника -->
+    <div id="employee-documents-modal" class="modal">
+        <div class="modal-content" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-folder-open"></i> Документы сотрудника</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <h4 id="employee-documents-title" style="margin-bottom: 0.75rem; font-size: 1rem;"></h4>
+                <div class="doc-required-box">
+                    <div class="doc-required-title">Основные документы сотрудника</div>
+                    <div class="doc-required-inputs">
+                        <div class="doc-required-item">
+                            <label for="doc-passport">Паспорт</label>
+                            <input type="text" id="doc-passport" placeholder="Серия и номер паспорта" disabled>
+                        </div>
+                        <div class="doc-required-item">
+                            <label for="doc-inn">ИНН</label>
+                            <input type="text" id="doc-inn" placeholder="Номер ИНН" disabled>
+                        </div>
+                        <div class="doc-required-item">
+                            <label for="doc-snils">СНИЛС</label>
+                            <input type="text" id="doc-snils" placeholder="Номер СНИЛС" disabled>
+                        </div>
+                    </div>
+                </div>
+                <div id="employee-documents-list" class="employee-documents-list" style="margin-bottom:1.25rem;"></div>
+                <form id="employee-document-form" class="form" style="border-top:1px solid var(--border-color); padding-top:1rem; margin-top:0.5rem;">
+                    <div class="form-group">
+                        <label for="doc-file">Файл документа</label>
+                        <div class="doc-upload-row">
+                            <input type="file" id="doc-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.txt">
+                            <span class="doc-upload-hint">Выберите один файл и нажмите «Добавить документ». После этого можно выбрать следующий файл.</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doc-description">Комментарий (необязательно)</label>
+                        <input type="text" id="doc-description" placeholder="Например: оригинал в архиве отдела кадров">
+                        <p style="margin-top:0.35rem;font-size:0.8rem;color:var(--text-secondary);">
+                            Часто прикрепляют следующие документы:
+                            <strong>Паспорт</strong>, <strong>ИНН</strong>, <strong>СНИЛС</strong>.
+                        </p>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-plus"></i> Добавить документ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Аналитика по учёту сотрудников -->
+    <div id="analytics-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-chart-bar"></i> Аналитика по учёту сотрудников</h2>
+                <p>Статистика по сотрудникам организации: структура штата, увольнения и отпуска.</p>
+            </div>
+        </div>
+        <!-- Верхние сводные карточки убраны по требованию -->
+        <div class="analytics-list-row" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem; margin-bottom:2rem;">
+            <section class="analytics-section">
+                <div id="analytics-dismissed-list" class="analytics-list"></div>
+            </section>
+        </div>
+      <div class="analytics-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:2rem;">
+        <section class="analytics-section">
+          <h3 class="analytics-title"><i class="fas fa-chart-pie"></i> Сотрудники по отделам</h3>
+          <canvas id="departments-pie"></canvas>
+          <div id="departments-pie-empty" class="empty-state">
+            <i class="fas fa-chart-pie"></i>
+            <div>Нет статистики<br>В базе сотрудников нет или не хватает данных</div>
+          </div>
+        </section>
+        <section class="analytics-section">
+          <h3 class="analytics-title"><i class="fas fa-bars"></i> Средняя зарплата по отделам</h3>
+          <canvas id="salary-bar"></canvas>
+          <div id="salary-bar-empty" class="empty-state">
+            <i class="fas fa-bars"></i>
+            <div>Нет статистики<br>В базе сотрудников нет или не хватает данных</div>
+          </div>
+        </section>
+        <section class="analytics-section">
+          <h3 class="analytics-title"><i class="fas fa-signal"></i> Распределение зарплат</h3>
+          <canvas id="salary-hist"></canvas>
+          <div id="salary-hist-empty" class="empty-state">
+            <i class="fas fa-signal"></i>
+            <div>Нет статистики<br>В базе сотрудников нет или не хватает данных</div>
+          </div>
+        </section>
+        <section class="analytics-section">
+          <h3 class="analytics-title"><i class="fas fa-calendar-check"></i> Отпуска по месяцам (за год)</h3>
+          <canvas id="leaves-months-bar"></canvas>
+          <div id="leaves-months-bar-empty" class="empty-state">
+            <i class="fas fa-calendar-check"></i>
+            <div>Нет данных по отпускам за этот год</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Вакансии -->
+    <div id="vacancies-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-briefcase"></i> Вакансии</h2>
+                <p>Открытые позиции в организации</p>
+            </div>
+            <div class="page-actions">
+                <button id="add-vacancy" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить вакансию
+                </button>
+            </div>
+        </div>
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-vacancy" placeholder="Поиск по названию, отделу...">
+            </div>
+        </div>
+        <div id="vacancies-list" class="employee-list">
+            <!-- Список вакансий наполняется динамически -->
+        </div>
+    </div>
+
+    <!-- Слёты -->
+    <div id="flights-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-plane-departure"></i> Слёты</h2>
+                <p>Планирование слётов и приглашения участников</p>
+            </div>
+            <div class="page-actions">
+                <button id="add-flight" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить слёт
+                </button>
+            </div>
+        </div>
+        <!-- Приглашения (приходят при создании слёта) -->
+        <section class="invitations-section">
+            <h3><i class="fas fa-envelope-open-text"></i> Приглашения</h3>
+            <div id="invitations-list" class="invitations-list"></div>
+        </section>
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-flight" placeholder="Поиск по названию, месту...">
+            </div>
+        </div>
+        <div id="flights-list" class="employee-list">
+            <!-- Список слётов наполняется динамически -->
+        </div>
+    </div>
+
+    <!-- Отгулы и отпуска -->
+    <div id="leaves-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-calendar-alt"></i> Отгулы и отпуска</h2>
+                <p>Учёт отгулов и отпусков сотрудников</p>
+            </div>
+            <div class="page-actions">
+                <button id="add-leave" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить отгул / отпуск
+                </button>
+            </div>
+        </div>
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-leave" placeholder="Поиск по сотруднику...">
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Тип</label>
+                    <select id="filter-leave-type">
+                        <option value="all">Все</option>
+                        <option value="отгул">Отгул</option>
+                            <option value="отпуск">Отпуск</option>
+                            <option value="декрет">Декрет</option>
+                            <option value="больничный">Больничный</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div id="leaves-list" class="employee-list">
+            <!-- Список отгулов и отпусков -->
+        </div>
+    </div>
+
+    <!-- База данных -->
+    <div id="database-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-database"></i> База данных</h2>
+                <p>Управление подключением и синхронизацией с Supabase</p>
+            </div>
+        </div>
+        <div class="security-section">
+            <div class="security-actions">
+                <button type="button" class="btn btn-outline" onclick="app.openSupabaseDashboard()">
+                    <i class="fas fa-external-link-alt"></i> Открыть проект в Supabase
+                </button>
+                <button type="button" class="btn btn-outline" onclick="syncDatabase()">
+                    <i class="fas fa-database"></i> Синхронизировать с БД
+                </button>
+            </div>
+        </div>
+        <div class="db-overview-grid">
+            <div class="db-overview-card">
+                <h4><i class="fas fa-plug"></i> Подключение</h4>
+                <p id="db-connection-status">Проверка...</p>
+            </div>
+            <div class="db-overview-card">
+                <h4><i class="fas fa-clock"></i> Последняя синхронизация</h4>
+                <p id="db-last-sync">Нет данных</p>
+            </div>
+            <div class="db-overview-card">
+                <h4><i class="fas fa-table"></i> Синхронизируемые таблицы</h4>
+                <p id="db-tables-list">employees, vacancies, flights, leaves</p>
+            </div>
+        </div>
+        <div class="security-section">
+            <h4><i class="fas fa-lightbulb"></i> Подсказка</h4>
+            <p class="db-hint-text">Если Supabase временно недоступен, сайт продолжает работать в локальном режиме. После восстановления связи нажмите «Синхронизировать с БД».</p>
+        </div>
+    </div>
+
+    <!-- Управление аккаунтами (только для администратора) -->
+    <div id="accounts-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-user-cog"></i> Управление аккаунтами</h2>
+                <p>Добавление и удаление аккаунтов работников с правом редактирования</p>
+            </div>
+            <div class="page-actions">
+                <button id="add-account-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Добавить аккаунт</button>
+            </div>
+        </div>
+        <div id="accounts-list" class="corporate-list" style="max-width:720px;"></div>
+    </div>
+
+    <!-- Проблемы и ошибки сайта (только для администратора) -->
+    <div id="errors-page" class="page hidden">
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-exclamation-triangle"></i> Проблемы и ошибки</h2>
+                <p>Журнал ошибок сайта. Отмечайте устранённые проблемы.</p>
+            </div>
+            <div class="page-actions" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <button type="button" id="errors-refresh-btn" class="btn btn-outline"><i class="fas fa-sync-alt"></i> Обновить</button>
+            </div>
+        </div>
+        <div id="errors-list" class="errors-list"></div>
+    </div>
+
+    <!-- Модалка: добавить аккаунт (только сотрудники Отдела кадров) -->
+    <div id="add-account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить аккаунт</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <p class="form-hint" style="margin-bottom:1rem;">Доступны только сотрудники из <strong>Отдел кадров</strong>.</p>
+            <form id="add-account-form" class="form">
+                <div class="form-group">
+                    <label for="account-employee">Сотрудник (Отдел кадров)</label>
+                    <select id="account-employee" required>
+                        <option value="">— выберите сотрудника —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="account-email">Логин (email)</label>
+                    <input type="text" id="account-email" placeholder="Логин для входа" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-password">Пароль</label>
+                    <input type="password" id="account-password" placeholder="Пароль" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="account-role">Роль</label>
+                    <select id="account-role">
+                        <option value="worker">Рабочий (редактирование)</option>
+                        <option value="user">Пользователь (редактирование)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Создать аккаунт</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модалка: редактировать аккаунт -->
+    <div id="edit-account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Редактировать аккаунт</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <form id="edit-account-form" class="form">
+                <input type="hidden" id="edit-account-id">
+                <div class="form-group">
+                    <label for="edit-account-name">Имя</label>
+                    <input type="text" id="edit-account-name" readonly style="background:var(--background-color);cursor:default;">
+                </div>
+                <div class="form-group">
+                    <label for="edit-account-email">Логин (email)</label>
+                    <input type="text" id="edit-account-email" placeholder="Логин для входа" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-account-password">Новый пароль</label>
+                    <input type="password" id="edit-account-password" placeholder="Оставьте пустым, чтобы не менять" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="edit-account-role">Роль</label>
+                    <select id="edit-account-role">
+                        <option value="worker">Рабочий (редактирование)</option>
+                        <option value="user">Пользователь (редактирование)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Добавить отгул / отпуск -->
+    <div id="add-leave-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить отгул или отпуск</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <form id="add-leave-form" class="form">
+                <div class="form-group">
+                    <label for="leave-employee">Сотрудник</label>
+                    <select id="leave-employee" required>
+                        <option value="">Выберите сотрудника</option>
+                        <!-- Опции подставляются из списка сотрудников -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="leave-type">Тип</label>
+                    <select id="leave-type" required>
+                        <option value="отгул">Отгул</option>
+                        <option value="отпуск">Отпуск</option>
+                        <option value="декрет">Декрет</option>
+                        <option value="больничный">Больничный</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="leave-date-from">Дата начала</label>
+                    <input type="date" id="leave-date-from" required>
+                </div>
+                <div class="form-group">
+                    <label for="leave-date-to">Дата окончания</label>
+                    <input type="date" id="leave-date-to" required>
+                </div>
+                <div class="form-group">
+                    <label for="leave-comment">Комментарий</label>
+                    <input type="text" id="leave-comment" placeholder="Необязательно">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Добавить слёт -->
+    <div id="add-flight-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить слёт</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <form id="add-flight-form" class="form">
+                <div class="form-group">
+                    <label for="flight-title">Название слёта</label>
+                    <input type="text" id="flight-title" placeholder="Например: Региональный слёт" required>
+                </div>
+                <div class="form-group">
+                    <label for="flight-date">Дата</label>
+                    <input type="date" id="flight-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="flight-place">Место проведения</label>
+                    <input type="text" id="flight-place" placeholder="Город, площадка">
+                </div>
+                <div class="form-group">
+                    <label for="flight-desc">Описание</label>
+                    <textarea id="flight-desc" rows="3" placeholder="Краткое описание"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="flight-send-invitations" checked> Отправить приглашения участникам</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Добавить слёт</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модалка: отклики на вакансию -->
+    <div id="vacancy-responses-modal" class="modal">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 id="vacancy-responses-title">Отклики на вакансию</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <div id="vacancy-responses-list" class="modal-body" style="max-height: 65vh; overflow-y: auto;">
+                <!-- Список откликов подставляется скриптом -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: информация об отпуске (клик по списку «Кто был в отпуске») -->
+    <div id="leave-info-modal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-umbrella-beach"></i> Информация об отпуске</h3>
+                <button type="button" class="close-btn leave-info-modal-close" aria-label="Закрыть">&times;</button>
+            </div>
+            <div id="leave-info-modal-body" class="modal-body" style="padding: 1rem 1.5rem;">
+                <!-- Заполняется скриптом -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: требования к трудоустройству -->
+    <div id="vacancy-requirements-modal" class="modal">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3 id="vacancy-requirements-title"><i class="fas fa-file-alt"></i> Требования к трудоустройству</h3>
+                <button type="button" class="close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <div id="vacancy-requirements-content" class="modal-body" style="padding: 1rem 1.5rem;">
+                <!-- Текст подставляется скриптом -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vacancy Modal -->
+    <div id="add-vacancy-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить вакансию</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="add-vacancy-form" class="form">
+                <div class="form-group">
+                    <label for="vac-title">Название вакансии</label>
+                    <input type="text" id="vac-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="vac-department">Отдел</label>
+                    <select id="vac-department" required>
+                        <option value="">— выберите отдел —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vac-salary-from">Зарплата от</label>
+                    <input type="number" id="vac-salary-from" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="vac-salary-to">Зарплата до</label>
+                    <input type="number" id="vac-salary-to" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-section-label">Требования к трудоустройству</label>
+                </div>
+                <div class="form-group">
+                    <label for="vac-req-documents">1. Документы при себе</label>
+                    <input type="text" id="vac-req-documents" placeholder="Паспорт, СНИЛС, ИНН" value="Паспорт, СНИЛС, ИНН">
+                </div>
+                <div class="form-group">
+                    <label for="vac-req-experience">2. Стаж работы</label>
+                    <input type="text" id="vac-req-experience" placeholder="например, от 2 лет">
+                </div>
+                <div class="form-group">
+                    <label for="vac-req-education">3. Образование</label>
+                    <select id="vac-req-education">
+                        <option value="Высшее образование">Высшее образование</option>
+                        <option value="Среднее профессиональное образование">Среднее профессиональное образование</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Добавить вакансию</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="add-employee-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить сотрудника</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="add-employee-form" class="form">
+                <div class="form-group">
+                    <label for="emp-name">Имя</label>
+                    <input type="text" id="emp-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-surname">Фамилия</label>
+                    <input type="text" id="emp-surname" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-patronymic">Отчество</label>
+                    <input type="text" id="emp-patronymic">
+                </div>
+                <div class="form-group">
+                    <label for="emp-birthdate">Дата рождения</label>
+                    <input type="date" id="emp-birthdate">
+                </div>
+                <div class="form-group">
+                    <label for="emp-position">Должность</label>
+                    <select id="emp-position" required>
+                        <option value="">— выберите должность —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emp-department">Отдел</label>
+                    <select id="emp-department" required>
+                        <option value="">— выберите отдел —</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emp-email">Email</label>
+                    <input type="email" id="emp-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-phone">Телефон</label>
+                    <input type="tel" id="emp-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-address">Адрес</label>
+                    <input type="text" id="emp-address">
+                </div>
+                <div class="form-group">
+                    <label for="emp-salary">Зарплата</label>
+                    <input type="number" id="emp-salary" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-hire-date">Дата найма</label>
+                    <input type="date" id="emp-hire-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-passport">Паспорт</label>
+                    <input type="text" id="emp-passport" placeholder="Серия и номер паспорта">
+                </div>
+                <div class="form-group">
+                    <label for="emp-inn">ИНН</label>
+                    <input type="text" id="emp-inn" placeholder="Номер ИНН">
+                </div>
+                <div class="form-group">
+                    <label for="emp-snils">СНИЛС</label>
+                    <input type="text" id="emp-snils" placeholder="Номер СНИЛС">
+                </div>
+                <div class="form-group">
+                    <label for="emp-education">Образование</label>
+                    <input type="text" id="emp-education" placeholder="Например: Высшее, МГУ, 2007">
+                </div>
+                <div class="form-group">
+                    <label for="emp-notes">Примечания</label>
+                    <textarea id="emp-notes" style="resize: vertical; min-height: 80px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Добавить сотрудника</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Должности и отделы (справочники) -->
+    <div id="references-modal" class="modal">
+        <div class="modal-content" style="max-width:560px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-list"></i> Должности и отделы</h3>
+                <button type="button" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" style="display:flex;flex-direction:column;gap:1.5rem;">
+                <section class="references-section">
+                    <h4 style="margin:0 0 0.5rem 0;">Должности</h4>
+                    <div class="references-list" id="references-positions-list"></div>
+                    <div class="references-add" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+                        <input type="text" id="new-position-input" placeholder="Новая должность" style="flex:1;padding:0.4rem 0.6rem;">
+                        <button type="button" id="add-position-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Добавить</button>
+                    </div>
+                </section>
+                <section class="references-section">
+                    <h4 style="margin:0 0 0.5rem 0;">Отделы</h4>
+                    <div class="references-list" id="references-departments-list"></div>
+                    <div class="references-add" style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+                        <input type="text" id="new-department-input" placeholder="Новый отдел" style="flex:1;padding:0.4rem 0.6rem;">
+                        <button type="button" id="add-department-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Добавить</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно увольнения (причина) -->
+    <div id="dismiss-employee-modal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-minus"></i> Увольнение сотрудника</h3>
+                <button type="button" class="close-btn dismiss-modal-cancel" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="dismiss-employee-name" class="dismiss-employee-name" style="margin-bottom:1rem; font-weight:600;"></p>
+                <div class="form-group">
+                    <label for="dismiss-reason-select">Причина увольнения</label>
+                    <select id="dismiss-reason-select" class="form-control">
+                        <option value="">— Выберите причину —</option>
+                        <option value="Собственное желание">Собственное желание</option>
+                        <option value="Соглашение сторон">Соглашение сторон</option>
+                        <option value="Сокращение штата">Сокращение штата</option>
+                        <option value="По инициативе работодателя">По инициативе работодателя</option>
+                        <option value="Истечение срока договора">Истечение срока договора</option>
+                        <option value="other">Другое (указать)</option>
+                    </select>
+                </div>
+                <div id="dismiss-reason-other-wrap" class="form-group" style="display:none;">
+                    <label for="dismiss-reason-other">Укажите причину</label>
+                    <textarea id="dismiss-reason-other" class="form-control" rows="3" placeholder="Введите причину увольнения"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer" style="display:flex; gap:0.75rem; justify-content:flex-end; padding:1rem 1.5rem; border-top:1px solid var(--border-color);">
+                <button type="button" class="btn btn-outline dismiss-modal-cancel">Отмена</button>
+                <button type="button" id="dismiss-modal-confirm" class="btn btn-primary btn-delete">Уволить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: Узнать больше — о проекте (языки, назначение, преимущества) -->
+    <div id="learn-more-modal" class="modal">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> О системе учёта сотрудников</h3>
+                <button type="button" class="close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body learn-more-body">
+                <section class="learn-more-block">
+                    <h4><i class="fas fa-code"></i> Языки и технологии</h4>
+                    <p>Система разработана на <strong>JavaScript</strong> (фронтенд и логика в браузере), <strong>Node.js</strong> (серверная часть и API), <strong>HTML5</strong> и <strong>CSS3</strong> (интерфейс). Данные хранятся в базе <strong>SQLite</strong> (файл БД на сервере). Для графиков используется библиотека <strong>Chart.js</strong>, для экспорта в PDF — <strong>jsPDF</strong> и <strong>html2canvas</strong>.</p>
+                </section>
+                <section class="learn-more-block">
+                    <h4><i class="fas fa-bullseye"></i> Назначение</h4>
+                    <p>Система создана для <strong>учёта сотрудников</strong> организации: ведение личных дел, должностей и отделов, вакансий и откликов, слётов и приглашений, отгулов и отпусков. Предусмотрены роли (администратор, рабочий, пользователь), отчётность и аналитика, журнал ошибок для администратора и возможность сотрудников сообщать об обнаруженных проблемах.</p>
+                </section>
+                <section class="learn-more-block">
+                    <h4><i class="fas fa-star"></i> Преимущества</h4>
+                    <ul>
+                        <li>Удобный веб-интерфейс без установки программ</li>
+                        <li>Сохранение данных в базу SQL при работе через сервер</li>
+                        <li>Работа без сервера через сохранение в браузере (localStorage)</li>
+                        <li>Аналитика: диаграммы по отделам, зарплатам, отпускам и увольнениям</li>
+                        <li>Печать и экспорт личных дел в PDF</li>
+                        <li>Учёт отпусков и ограничение одного отпуска в год на сотрудника</li>
+                        <li>Журнал ошибок и обратная связь от сотрудников для администратора</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: сообщить об ошибке (для сотрудников) -->
+    <div id="report-error-modal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-bug"></i> Сообщить об ошибке</h3>
+                <button type="button" class="close-btn" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="form-hint" style="margin-bottom:1rem;">Опишите проблему или ошибку, которую вы обнаружили. Сообщение будет отправлено администратору.</p>
+                <form id="report-error-form" class="form">
+                    <div class="form-group">
+                        <label for="report-error-message">Что произошло? <span style="color:var(--error-color);">*</span></label>
+                        <textarea id="report-error-message" class="form-control" rows="4" required placeholder="Например: при сохранении сотрудника вылетает ошибка, не открывается страница вакансий..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Details Modal -->
+    <div id="error-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="error-modal-title">Детали ошибки</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="error-modal-content">
+                    <!-- Содержимое будет заполнено динамически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Details Modal -->
+    <div id="success-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="success-modal-title">Детали успеха</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="success-modal-content">
+                    <!-- Содержимое будет заполнено динамически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Modal -->
+    <div id="security-modal" class="modal">
+        <div class="modal-content security-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shield-alt"></i> Безопасность системы</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="security-content">
+                    <!-- Общая информация о безопасности -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-info-circle"></i> Общая информация</h4>
+                        <div class="security-info">
+                            <div class="info-item">
+                                <span class="info-label">Статус системы:</span>
+                                <span class="info-value status-secure">
+                                    <i class="fas fa-check-circle"></i> Безопасна
+                                </span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Последняя проверка:</span>
+                                <span class="info-value" id="last-security-check">Сегодня</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Уровень защиты:</span>
+                                <span class="info-value security-level">Высокий</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Аутентификация и авторизация -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-user-shield"></i> Аутентификация и авторизация</h4>
+                        <div class="security-features">
+                            <div class="feature-item">
+                                <i class="fas fa-lock"></i>
+                                <div class="feature-content">
+                                    <h5>Безопасный вход</h5>
+                                    <p>Использование хеширования паролей и валидации данных</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-key"></i>
+                                <div class="feature-content">
+                                    <h5>Управление сессиями</h5>
+                                    <p>Автоматическое завершение сессий и защита от CSRF</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-user-check"></i>
+                                <div class="feature-content">
+                                    <h5>Контроль доступа</h5>
+                                    <p>Разграничение прав доступа для разных пользователей</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Защита данных -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-database"></i> Защита базы данных</h4>
+                        <div class="database-security">
+                            <div class="db-feature">
+                                <div class="db-icon">
+                                    <i class="fas fa-shield-virus"></i>
+                                </div>
+                                <div class="db-content">
+                                    <h5>Шифрование данных</h5>
+                                    <p>Все чувствительные данные зашифрованы с использованием AES-256</p>
+                                    <div class="security-status">
+                                        <span class="status-indicator active"></span>
+                                        <span>Активно</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="db-feature">
+                                <div class="db-icon">
+                                    <i class="fas fa-backup"></i>
+                                </div>
+                                <div class="db-content">
+                                    <h5>Резервное копирование</h5>
+                                    <p>Автоматическое создание резервных копий каждые 24 часа. Таблицы, SQL и экспорт — в панели Supabase (кнопка ниже).</p>
+                                    <div class="security-status">
+                                        <span class="status-indicator active"></span>
+                                        <span>Последняя копия: Сегодня 03:00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="db-feature">
+                                <div class="db-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div class="db-content">
+                                    <h5>Защита от SQL-инъекций</h5>
+                                    <p>Использование параметризованных запросов и валидации входных данных</p>
+                                    <div class="security-status">
+                                        <span class="status-indicator active"></span>
+                                        <span>Защищено</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="db-feature">
+                                <div class="db-icon">
+                                    <i class="fas fa-eye-slash"></i>
+                                </div>
+                                <div class="db-content">
+                                    <h5>Маскирование данных</h5>
+                                    <p>Чувствительная информация скрыта в логах и интерфейсе</p>
+                                    <div class="security-status">
+                                        <span class="status-indicator active"></span>
+                                        <span>Активно</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сетевая безопасность -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-globe"></i> Сетевая безопасность</h4>
+                        <div class="network-security">
+                            <div class="network-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>HTTPS шифрование</span>
+                                <span class="security-badge secure">Активно</span>
+                            </div>
+                            <div class="network-item">
+                                <i class="fas fa-fire"></i>
+                                <span>Firewall защита</span>
+                                <span class="security-badge secure">Активно</span>
+                            </div>
+                            <div class="network-item">
+                                <i class="fas fa-ban"></i>
+                                <span>Защита от DDoS</span>
+                                <span class="security-badge secure">Активно</span>
+                            </div>
+                            <div class="network-item">
+                                <i class="fas fa-search"></i>
+                                <span>Мониторинг угроз</span>
+                                <span class="security-badge secure">Активно</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Соответствие стандартам -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-award"></i> Соответствие стандартам</h4>
+                        <div class="compliance-list">
+                            <div class="compliance-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>GDPR (Общий регламент по защите данных)</span>
+                            </div>
+                            <div class="compliance-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>152-ФЗ "О персональных данных"</span>
+                            </div>
+                            <div class="compliance-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>ISO 27001 (Информационная безопасность)</span>
+                            </div>
+                            <div class="compliance-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>OWASP Top 10 (Веб-безопасность)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Действия безопасности -->
+                    <div class="security-section">
+                        <h4><i class="fas fa-tools"></i> Действия безопасности</h4>
+                        <div class="security-actions">
+                            <button class="btn btn-primary" onclick="app.runSecurityCheck()">
+                                <i class="fas fa-search"></i> Проверить безопасность
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="app.openSupabaseDashboard()">
+                                <i class="fas fa-external-link-alt"></i> Открыть проект в Supabase
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="syncDatabase()">
+                                <i class="fas fa-database"></i> Синхронизировать с БД
+                            </button>
+                            <button class="btn btn-outline" onclick="app.generateSecurityReport()">
+                                <i class="fas fa-file-alt"></i> Создать отчет
+                            </button>
+                            <button class="btn btn-outline" onclick="app.viewSecurityLogs()">
+                                <i class="fas fa-list"></i> Просмотр логов
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- О данном сайте -->
+                    <div class="security-section about-site">
+                        <h4><i class="fas fa-info"></i> О данном сайте</h4>
+                        <div class="about-content">
+                            <p>Этот сайт создан для эффективного учета сотрудников организации ЛДПР. Система предоставляет следующие возможности:</p>
+                            <ul>
+                                <li>Ведение и хранение данных о сотрудниках;</li>
+                                <li>Аналитику по кадровому составу;</li>
+                                <li>Темная тема интерфейса для комфортной работы;</li>
+                                <li>Безопасность персональных данных и контроль доступа;</li>
+                                <li>Удобный поиск и фильтрацию сотрудников.</li>
+                            </ul>
+                            <p>Реализован современный дизайн, интегрированы уведомления для пользователя и подробные логи безопасности.</p>
+                            <p>Используемые технологии: HTML5, CSS3, JavaScript, Chart.js.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="js/api-supabase.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/employees.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

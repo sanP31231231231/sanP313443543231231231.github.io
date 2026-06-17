@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор PDF личных дел</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .info {
+            background: rgba(30, 58, 138, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            font-size: 14px;
+        }
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .progress {
+            display: none;
+            margin-bottom: 2rem;
+        }
+        .progress.show {
+            display: block;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .log {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            color: var(--text-secondary);
+        }
+        .log-entry {
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+        .log-entry.success {
+            color: var(--success-color);
+        }
+        .log-entry.error {
+            color: var(--error-color);
+        }
+        .log-entry.info {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-file-pdf"></i> Генератор PDF личных дел</h1>
+        
+        <div class="info">
+            <i class="fas fa-info-circle"></i>
+            <strong>Справка:</strong> Это инструмент для создания PDF-файлов личных дел всех сотрудников.
+            Файлы будут сохранены в папку <code>static/pdfs</code> и автоматически загружены при скачивании.
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" id="generate-btn" onclick="generateAllPDFs()">
+                <i class="fas fa-cogs"></i> Генерировать все PDF
+            </button>
+        </div>
+
+        <div class="progress" id="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill">0%</div>
+            </div>
+            <div>Обработка: <span id="current-employee">—</span> / <span id="total-employees">0</span></div>
+        </div>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <script>
+        const app = window.app; // Reference to the main app
+
+        function addLog(message, type = 'info') {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString('ru-RU')}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        async function generateAllPDFs() {
+            const btn = document.getElementById('generate-btn');
+            const progress = document.getElementById('progress');
+            const progressFill = document.getElementById('progress-fill');
+            const currentEmp = document.getElementById('current-employee');
+            const totalEmps = document.getElementById('total-employees');
+
+            if (!app || !app.employees || app.employees.length === 0) {
+                addLog('Ошибка: приложение не загружено или нет сотрудников', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            progress.classList.add('show');
+            document.getElementById('log').innerHTML = '';
+
+            const employees = [...app.employees];
+            totalEmps.textContent = employees.length;
+
+            addLog(`Начало генерации PDF для ${employees.length} сотрудников...`, 'info');
+
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (let i = 0; i < employees.length; i++) {
+                const emp = employees[i];
+                const empName = `${emp.surname} ${emp.name}`;
+                const percent = Math.round(((i + 1) / employees.length) * 100);
+
+                currentEmp.textContent = empName;
+                progressFill.textContent = `${percent}%`;
+                progressFill.style.width = `${percent}%`;
+
+                try {
+                    addLog(`Генерирую PDF для ${empName}...`, 'info');
+                    
+                    const dataUri = await app.exportEmployeeToPDF(emp.id, { returnDataUri: true });
+
+                    if (!dataUri) {
+                        throw new Error('Функция вернула пустое значение');
+                    }
+
+                    // Extract base64 from data URI
+                    const matches = dataUri.match(/^data:application\/pdf;base64,(.+)$/);
+                    if (!matches) {
+                        throw new Error('Неправильный формат Data URI');
+                    }
+
+                    const base64 = matches[1];
+                    const binaryString = atob(base64);
+                    const bytes = new Uint8Array(binaryString.length);
+                    for (let j = 0; j < binaryString.length; j++) {
+                        bytes[j] = binaryString.charCodeAt(j);
+                    }
+                    const blob = new Blob([bytes], { type: 'application/pdf' });
+
+                    // Trigger download (browser will save or ask user)
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Личное_дело_${emp.surname}_${emp.name}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    addLog(`✓ PDF для ${empName} успешно создан`, 'success');
+                    successCount++;
+                } catch (err) {
+                    addLog(`✗ Ошибка при создании PDF для ${empName}: ${err.message}`, 'error');
+                    errorCount++;
+                }
+
+                // Small delay to avoid overwhelming the browser
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+
+            progress.classList.remove('show');
+            btn.disabled = false;
+
+            addLog(`\n=== ИТОГО ===`, 'info');
+            addLog(`Успешно: ${successCount}`, 'success');
+            addLog(`Ошибок: ${errorCount}`, errorCount > 0 ? 'error' : 'info');
+            addLog(`Все PDF-файлы будут загружены в папку Downloads вашего браузера.`, 'info');
+        }
+
+        // Ensure app is loaded
+        if (!app) {
+            addLog('Ошибка: основное приложение не найдено. Откройте index.html сначала!', 'error');
+            document.getElementById('generate-btn').disabled = true;
+        } else if (!app.employees || app.employees.length === 0) {
+            addLog('Ожидание загрузки сотрудников...', 'info');
+            setTimeout(() => {
+                if (app.employees && app.employees.length > 0) {
+                    addLog(`Загружено ${app.employees.length} сотрудников`, 'success');
+                }
+            }, 2000);
+        } else {
+            addLog(`Готово. Загружено ${app.employees.length} сотрудников`, 'success');
+        }
+    </script>
+</body>
+</html>

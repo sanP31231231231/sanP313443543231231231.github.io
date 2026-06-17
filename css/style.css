@@ -1,0 +1,3235 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Светлая тема — синий и тёплый золотисто-янтарный */
+    --primary-color: #1d4ed8;
+    --primary-dark: #1e40af;
+    --secondary-color: #3b82f6;
+    --accent-color: #60a5fa;
+    --background-color: #F8FAFC;
+    --surface-color: #FFFFFF;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --border-color: #E2E8F0;
+    --shadow-color: rgba(29, 78, 216, 0.18);
+    --success-color: #52C41A;
+    --error-color: #FF4D4F;
+    --warning-color: #F59E0B;
+    --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 45%, #fbbf24 100%);
+    --gradient-secondary: linear-gradient(135deg, #3b82f6 0%, #f59e0b 100%);
+}
+
+[data-theme="dark"] {
+    --primary-color: #93c5fd;
+    --primary-dark: #60a5fa;
+    --secondary-color: #2563eb;
+    --accent-color: #60a5fa;
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #e2e8f0;
+    --border-color: #334155;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --success-color: #4ade80;
+    --error-color: #f87171;
+    --warning-color: #fbbf24;
+    --gradient-primary: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #1e3a8a 80%, #f59e0b 100%);
+    --gradient-secondary: linear-gradient(135deg, #7dd3fc 0%, #2563eb 100%);
+}
+
+[data-theme="dark"] .header {
+    background: var(--gradient-primary);
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-gradient {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+}
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-gradient:hover {
+    background: var(--gradient-secondary);
+}
+
+[data-theme="dark"] .main-content,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .floating-card {
+    background: var(--surface-color);
+    box-shadow: 0 8px 32px rgba(30,60,200,0.25);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .hero-content h2 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Читаемость текста в тёмной теме */
+[data-theme="dark"] body,
+[data-theme="dark"] .page,
+[data-theme="dark"] .main-content,
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .modal-content {
+    color: #f8fafc;
+}
+[data-theme="dark"] .text-primary,
+[data-theme="dark"] .employee-name,
+[data-theme="dark"] .detail-value,
+[data-theme="dark"] .stat-number,
+[data-theme="dark"] .page-title h2,
+[data-theme="dark"] .page-title p,
+[data-theme="dark"] .modal-header h3,
+[data-theme="dark"] .form-group label,
+[data-theme="dark"] .detail-label,
+[data-theme="dark"] .filter-group label,
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4,
+[data-theme="dark"] .employee-position,
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
+    color: #f8fafc !important;
+}
+[data-theme="dark"] .detail-label,
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] .filter-group label {
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: #94a3b8;
+}
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
+    background-color: #0f172a;
+    border-color: #475569;
+}
+[data-theme="dark"] input[type="date"] {
+    color: #f8fafc !important;
+    background-color: #0b1222;
+    border-color: #60a5fa;
+}
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(86%) sepia(15%) saturate(484%) hue-rotate(175deg) brightness(112%) contrast(102%);
+    opacity: 1;
+    cursor: pointer;
+}
+[data-theme="dark"] input[type="date"]::-webkit-datetime-edit,
+[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-text,
+[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-day-field,
+[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-month-field,
+[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-year-field {
+    color: #e2e8f0;
+}
+[data-theme="dark"] input[type="date"]:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+[data-theme="dark"] .search-box input {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #475569;
+}
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .stat-card .stat-number,
+[data-theme="dark"] .stat-card .stat-label {
+    color: #f8fafc;
+}
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .empty-state h3,
+[data-theme="dark"] .empty-state p,
+[data-theme="dark"] .empty-state div {
+    color: #e2e8f0;
+}
+[data-theme="dark"] .employee-card,
+[data-theme="dark"] .employee-card .employee-name,
+[data-theme="dark"] .employee-card .employee-position,
+[data-theme="dark"] .employee-card .detail-value,
+[data-theme="dark"] .employee-card .detail-label {
+    color: #f8fafc;
+}
+
+/* Вакансии и кнопка «Требования» в тёмной теме — контраст и читаемость */
+[data-theme="dark"] #vacancies-list .employee-card .detail-label {
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] #vacancies-list .employee-card .detail-value {
+    color: #f8fafc !important;
+}
+[data-theme="dark"] #vacancies-list .employee-card .detail-value.vacancy-position-value {
+    color: #93c5fd !important;
+}
+[data-theme="dark"] .vacancy-requirements-btn {
+    background: rgba(96, 165, 250, 0.15) !important;
+    color: #93c5fd !important;
+    border-color: #60a5fa !important;
+}
+[data-theme="dark"] .vacancy-requirements-btn:hover {
+    background: #2563eb !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+}
+[data-theme="dark"] .vacancy-phone-link {
+    color: #93c5fd;
+}
+[data-theme="dark"] .vacancy-phone-link:hover {
+    color: #bfdbfe;
+}
+[data-theme="dark"] #vacancy-requirements-content .detail-label {
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] #vacancy-requirements-content .detail-value {
+    color: #f8fafc !important;
+}
+[data-theme="dark"] #vacancy-requirements-content .vacancy-requirements-block .detail-item {
+    border-bottom-color: #334155;
+}
+[data-theme="dark"] .vacancy-card-footer {
+    border-top-color: #334155 !important;
+}
+[data-theme="dark"] #vacancy-requirements-modal .modal-header h3 {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] select option {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body {
+    font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Когда открыта не главная вкладка — не держим пустой экран высотой 100vh */
+.container.compact {
+    min-height: auto;
+}
+
+/* Header */
+.header {
+    background: var(--gradient-primary);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    align-items: center;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 0.4rem 0.65rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    color: #FACC15; /* ярко‑жёлтый для надписи ЛДПР */
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.15rem;
+}
+
+.logo span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* На рабочем и админском аккаунтах блок кнопок переносим под логотип, слева */
+.user-role-worker .header-content,
+.user-role-admin .header-content {
+    flex-wrap: wrap;
+}
+.user-role-worker .header .header-controls,
+.user-role-admin .header .header-controls {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0.5rem;
+    justify-content: flex-start;
+}
+
+/* На рабочем и админском аккаунтах скрываем текстовое имя (Администратор/Рабочий) в шапке, оставляем только цветной бейдж роли */
+.user-role-worker .header .user-name,
+.user-role-admin .header .user-name {
+    display: none;
+}
+
+.employee-documents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.doc-required-box {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px dashed var(--border-color);
+    background: rgba(15, 23, 42, 0.7);
+    margin-bottom: 0.75rem;
+}
+
+.doc-required-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.doc-required-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.5rem 0.75rem;
+}
+
+.doc-required-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.doc-required-item label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.doc-required-item input {
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.doc-required-item input:disabled {
+    opacity: 0.9;
+}
+
+.doc-upload-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.doc-upload-row input[type="file"] {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--text-primary);
+}
+
+.doc-upload-row input[type="file"]::-webkit-file-upload-button {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 0.75rem;
+}
+
+.doc-upload-row input[type="file"]::file-selector-button {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 0.75rem;
+}
+
+.doc-upload-hint {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.employee-document-card {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.employee-document-title {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.employee-document-link {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.employee-document-link:hover {
+    text-decoration: underline;
+}
+
+.employee-document-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.employee-document-actions {
+    margin-top: 0.25rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 0.35rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Блок пользователя в шапке: читаемый текст на синем фоне, аккуратное выравнивание кнопок */
+.header .current-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.header .current-user-info .user-name {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.header .current-user-info .user-role-badge {
+    flex-shrink: 0;
+}
+.header .current-user-info .btn-sm {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* На рабочем аккаунте сдвигаем блок кнопок влево, в пустую зону шапки */
+.user-menu {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.user-menu .btn,
+.user-menu .btn-sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+.current-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--gradient-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* Кнопка «Уволить» в модалке увольнения — крупнее и заметнее */
+#dismiss-modal-confirm {
+    padding: 0.75rem 1.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    min-width: 140px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-gradient {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+}
+
+.btn-gradient:hover {
+    background: var(--gradient-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* Компактная кнопка печати для "Печать" */
+.btn-print {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(30,58,138,0.06), rgba(59,130,246,0.03));
+    border: 1px solid rgba(30,58,138,0.12);
+    color: var(--primary-color);
+    font-weight: 600;
+    gap: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.95rem;
+    height: 36px;
+    min-width: 96px;
+    justify-content: center;
+}
+
+.btn-print .print-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--primary-color);
+    margin-right: 0.35rem;
+    font-size: 0.95rem;
+}
+
+.btn-print .print-text {
+    display: none;
+}
+
+.btn-print:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--shadow-color);
+    background: linear-gradient(90deg, rgba(30,58,138,0.09), rgba(59,130,246,0.05));
+}
+
+.btn-print:focus {
+    outline: 3px solid rgba(30,58,138,0.12);
+    outline-offset: 2px;
+}
+
+[data-theme="dark"] .btn-print {
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.06);
+    color: var(--text-primary);
+}
+[data-theme="dark"] .btn-print .print-icon { color: var(--primary-color); }
+
+/* Компактная кнопка удаления (только иконка) */
+.btn-delete {
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(255, 77, 79, 0.06);
+    border: 1px solid rgba(255, 77, 79, 0.15);
+    color: var(--error-color);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    height: 32px;
+    width: 32px;
+    min-width: 32px;
+}
+
+.btn-delete:hover {
+    background: rgba(255, 77, 79, 0.12);
+    border-color: var(--error-color);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(255, 77, 79, 0.2);
+}
+
+.btn-delete:focus {
+    outline: 2px solid var(--error-color);
+    outline-offset: 1px;
+}
+
+[data-theme="dark"] .btn-delete {
+    background: rgba(255, 77, 79, 0.08);
+    border-color: rgba(255, 77, 79, 0.2);
+}
+[data-theme="dark"] .btn-delete:hover {
+    background: rgba(255, 77, 79, 0.15);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+/* Универсальное скрытие элементов (для .main-content и .page) */
+.hidden {
+    display: none !important;
+}
+
+.hero-section.home-compact {
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.hero-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.hero-content.home-buttons-only {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 120px;
+    padding-top: 0.5rem;
+}
+
+.hero-content.home-buttons-only .hero-buttons {
+    justify-content: center;
+}
+
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.floating-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: var(--gradient-primary);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+}
+
+.floating-card i {
+    font-size: 3rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.floating-card h3 {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Features */
+.features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.feature-icon i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.feature-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    background: var(--surface-color);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+.footer p {
+    color: var(--text-secondary);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Выплывающее окно входа при открытии сайта */
+.login-modal-popup .modal-content {
+    animation: loginPopupIn 0.4s ease forwards;
+}
+
+.login-modal-popup.show {
+    animation: loginOverlayIn 0.35s ease forwards;
+}
+
+@keyframes loginOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes loginPopupIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Блок пользователя в шапке: имя + роль */
+.current-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.current-user-info.hidden {
+    display: none !important;
+}
+
+.guest-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.guest-menu.hidden {
+    display: none !important;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.user-role-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.user-role-badge.role-admin {
+    background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+    color: #fff;
+}
+
+.user-role-badge.role-worker {
+    background: linear-gradient(135deg, #047857, #10B981);
+    color: #fff;
+}
+
+.user-role-badge.role-user {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.modal-content {
+    background: var(--surface-color);
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px var(--shadow-color);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Forms */
+.form {
+    padding: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-section-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--background-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.1);
+}
+
+/* Password toggle button */
+.password-toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+}
+
+.password-toggle-btn:hover {
+    background: var(--border-color);
+    color: var(--primary-color);
+}
+
+.password-toggle-btn:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.password-toggle-btn i {
+    font-size: 1rem;
+}
+
+/* Employee Management Page */
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Вкладка «Сотрудники» — контент намного выше, минимум пустоты */
+#employees-page.page {
+    padding: 0 2rem 2rem;
+}
+
+#employees-page .page-header {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    padding-top: 0;
+    padding-bottom: 0.35rem;
+}
+
+#employees-page .page-title h2 {
+    margin-bottom: 0.25rem;
+}
+
+#employees-page .stats-grid {
+    margin-bottom: 0.75rem;
+}
+
+#employees-page .filters-section {
+    margin-bottom: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.vacancies-phone {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+.vacancies-phone a {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+.vacancies-phone a:hover { text-decoration: underline; }
+.vacancies-phone i { margin-right: 0.35rem; color: var(--primary-color); }
+
+.vacancies-contact {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-secondary);
+}
+.vacancies-contact a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.vacancies-contact a:hover {
+    text-decoration: underline;
+}
+.vacancies-contact i {
+    margin-right: 0.35rem;
+    color: var(--primary-color);
+}
+
+.vacancy-phone-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.vacancy-phone-link:hover {
+    text-decoration: underline;
+}
+
+/* Карточки вакансий — читаемость и контраст */
+#vacancies-list .employee-card .employee-details {
+    gap: 0.85rem 1rem;
+    margin-top: 0.5rem;
+}
+#vacancies-list .employee-card .detail-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.01em;
+}
+#vacancies-list .employee-card .detail-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+#vacancies-list .employee-card .detail-value.vacancy-position-value {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+/* Заголовок модалки требований */
+#vacancy-requirements-modal .modal-header h3 {
+    color: var(--text-primary);
+    font-size: 1.15rem;
+}
+
+/* Кнопка «Требования» — всегда заметная и читаемая */
+.vacancy-requirements-btn {
+    background: var(--surface-color) !important;
+    color: var(--primary-color) !important;
+    border: 1.5px solid var(--primary-color) !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    padding: 0.45rem 0.8rem !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+}
+.vacancy-requirements-btn:hover {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+.vacancy-requirements-btn i {
+    margin-right: 0.35rem;
+    opacity: 0.95;
+}
+
+/* Модалка «Требования к трудоустройству» — понятная структура */
+#vacancy-requirements-content .vacancy-requirements-block .detail-item {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-color);
+    gap: 0.25rem;
+}
+#vacancy-requirements-content .vacancy-requirements-block .detail-item:last-child {
+    border-bottom: none;
+}
+#vacancy-requirements-content .detail-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+#vacancy-requirements-content .detail-value {
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.page.hidden {
+    display: none;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.page-title h2 {
+    color: var(--text-primary);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.page-title p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.page-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.filters-section {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.filters-section .search-box {
+    margin-bottom: 1rem;
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 150px;
+}
+
+.filter-group label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.filter-group select {
+    padding: 0.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.search-section {
+    margin-bottom: 2rem;
+}
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    font-size: 1rem;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.1);
+}
+
+/* Повышенная читаемость фильтров на странице сотрудников только в светлой теме */
+:root:not([data-theme="dark"]) #employees-page .filter-group label {
+    color: #334155;
+    font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) #employees-page .search-box i {
+    color: #475569;
+}
+
+:root:not([data-theme="dark"]) #employees-page .search-box input {
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+:root:not([data-theme="dark"]) #employees-page .search-box input::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+:root:not([data-theme="dark"]) #employees-page .filter-group select {
+    color: #0f172a;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+:root:not([data-theme="dark"]) #employees-page .filter-group select option {
+    color: #0f172a;
+    background: #ffffff;
+}
+
+/* В светлой теме делаем видимыми две кнопки в блоке фильтров сотрудников */
+:root:not([data-theme="dark"]) #employees-page #clear-filters.btn-outline,
+:root:not([data-theme="dark"]) #employees-page #references-btn.btn-outline {
+    color: #0f172a;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+:root:not([data-theme="dark"]) #employees-page #clear-filters.btn-outline:hover,
+:root:not([data-theme="dark"]) #employees-page #references-btn.btn-outline:hover {
+    color: #0f172a;
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+/* Employee List */
+.employee-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.employee-card {
+    background: var(--surface-color);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.employee-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.employee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 0.75rem;
+    min-height: 0;
+}
+.employee-header > div:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.employee-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Вкладка «Сотрудники» — текст ФИО полностью вмещается */
+#employees-page .employee-card .employee-name {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+}
+#employees-page .employee-card .employee-header > div:first-child {
+    min-width: 0;
+    overflow: visible;
+}
+
+.employee-position {
+    color: var(--primary-color);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+/* Вкладка «Сотрудники» — кнопки действий не ломают разметку */
+#employees-page .employee-card .employee-header {
+    align-items: flex-start;
+}
+
+#employees-page .employee-card .employee-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+
+#employees-page .employee-card .employee-actions .action-btn,
+#employees-page .employee-card .employee-actions .btn {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.3rem 0.4rem;
+}
+
+.employee-actions .action-btn,
+.employee-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0.4rem 0.5rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+.employee-actions .btn:not(.action-btn) {
+    min-width: auto;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.action-btn:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+}
+
+.action-btn.edit:hover {
+    color: var(--primary-color);
+}
+
+.action-btn.pdf-export:hover {
+    color: var(--primary-color);
+    background: rgba(30, 58, 138, 0.1);
+}
+
+.action-btn.delete:hover {
+    color: var(--error-color);
+}
+
+.employee-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.detail-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Карточки отпусков — больше места, вся информация видна */
+#leaves-page .employee-list {
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+}
+.leave-card .employee-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+.leave-card .employee-header > div:first-child {
+    min-width: 200px;
+    overflow: visible;
+}
+.leave-card .employee-name,
+.leave-card .employee-position {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+}
+.leave-card .employee-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.leave-card .leave-recall {
+    white-space: nowrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 1rem;
+    }
+    
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-buttons {
+        justify-content: center;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+    
+    .page {
+        padding: 1rem;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .employee-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .employee-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .login-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn-large {
+        padding: 0.875rem 1.5rem;
+    }
+}
+
+/* Стили для статистики */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.analytics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.analytics-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+.analytics-list-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.analytics-list-meta {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+.analytics-list-empty {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+    padding: 0.75rem 0;
+}
+
+/* Строка отпуска: кликабельный блок + раскрывающиеся детали */
+.analytics-leave-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.analytics-leave-item {
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.analytics-leave-item .leave-item-chevron {
+    margin-left: auto;
+    opacity: 0.6;
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+.analytics-leave-row.expanded .leave-item-chevron {
+    transform: rotate(180deg);
+}
+.analytics-leave-item:hover {
+    background: var(--hover-bg, rgba(0,0,0,0.06)) !important;
+}
+[data-theme="dark"] .analytics-leave-item:hover {
+    --hover-bg: rgba(255,255,255,0.08);
+}
+
+/* Раскрывающийся блок деталей — без выезжания, плавно по высоте */
+.leave-detail-inline {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease-out;
+    background: var(--leave-detail-bg, rgba(0,0,0,0.04));
+}
+[data-theme="dark"] .leave-detail-inline {
+    --leave-detail-bg: rgba(255,255,255,0.05);
+}
+.analytics-leave-row.expanded .leave-detail-inline {
+    max-height: 280px;
+}
+.leave-detail-inner {
+    padding: 0.75rem 1rem 1rem;
+    border-top: 1px solid var(--border-color);
+    padding-left: 1rem;
+}
+.leave-detail-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1.25rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+}
+.leave-detail-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.leave-detail-value {
+    color: var(--text-primary);
+}
+
+.leave-info-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+.leave-info-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.leave-info-label { font-weight: 600; color: var(--text-secondary); min-width: 100px; font-size: 0.9rem; }
+.leave-info-value { color: var(--text-primary); }
+
+/* Журнал ошибок (страница «Проблемы и ошибки») */
+.errors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 900px;
+}
+.error-log-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+}
+.error-log-card.error-log-resolved {
+    opacity: 0.85;
+    border-color: var(--success-color, #22c55e);
+}
+.error-log-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.error-log-message {
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+    min-width: 0;
+}
+.error-log-date {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+.error-log-meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 0.35rem;
+}
+.error-log-label { font-weight: 500; }
+.error-log-stack {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+}
+.error-log-stack pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    background: var(--bg-color);
+    padding: 0.75rem;
+    border-radius: 6px;
+    margin: 0.35rem 0 0;
+    max-height: 200px;
+    overflow: auto;
+}
+.error-log-resolved-info {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--success-color, #22c55e);
+}
+.error-log-reported-by {
+    color: var(--primary-color, #2563eb);
+    font-weight: 500;
+}
+
+/* Модалка «Узнать больше» */
+.learn-more-body { padding: 0.5rem 0; }
+.learn-more-block { margin-bottom: 1.25rem; }
+.learn-more-block:last-child { margin-bottom: 0; }
+.learn-more-block h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.learn-more-block h4 i { color: var(--primary-color); }
+.learn-more-block p, .learn-more-block ul {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.learn-more-block ul {
+    padding-left: 1.25rem;
+}
+.learn-more-block li { margin-bottom: 0.35rem; }
+
+/* Аналитика */
+.analytics-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.chart-container {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.chart-container h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.chart-placeholder {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-color);
+    border-radius: 8px;
+    border: 2px dashed var(--border-color);
+}
+
+/* Простые диаграммы */
+.simple-chart {
+    padding: 1rem;
+}
+
+.chart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.chart-label {
+    min-width: 120px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.chart-bar {
+    flex: 1;
+    height: 20px;
+    background: var(--background-color);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.chart-value {
+    min-width: 80px;
+    text-align: right;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Новые стили для аналитики с Chart.js */
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-info p {
+    color: var(--text-secondary);
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 2rem;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.chart-header h3 {
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chart-header h3 i {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.chart-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chart-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background: var(--background-color);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chart-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.chart-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-wrapper canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Стили для модального окна безопасности */
+.security-modal-content {
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.security-content {
+    padding: 1rem 0;
+}
+
+.security-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--background-color);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.security-section h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.security-section h4 i {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Общая информация */
+.security-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.info-value {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.status-secure {
+    color: var(--success-color);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.security-level {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Функции безопасности */
+.security-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.feature-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-top: 0.25rem;
+}
+
+.feature-content h5 {
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+.feature-content p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Защита базы данных */
+.database-security {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.db-feature {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--surface-color);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.db-feature:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.db-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.db-icon i {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.db-content {
+    flex: 1;
+}
+
+.db-content h5 {
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+.db-content p {
+    color: var(--text-secondary);
+    margin: 0 0 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.security-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+}
+
+.status-indicator.active {
+    background: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+}
+
+.security-status span:last-child {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Сетевая безопасность */
+.network-security {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.network-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+}
+
+.network-item:hover {
+    transform: translateY(-2px);
+}
+
+.network-item i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.network-item span:nth-child(2) {
+    flex: 1;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.security-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.security-badge.secure {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+/* Соответствие стандартам */
+.compliance-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.75rem;
+}
+
+.compliance-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.compliance-item i {
+    color: var(--success-color);
+    font-size: 1rem;
+}
+
+.compliance-item span {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+/* Действия безопасности */
+.security-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.security-actions .btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Во вкладке "База данных" кнопки должны быть читаемыми в светлой теме */
+#database-page .btn-outline {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    background: var(--surface-color);
+}
+
+#database-page .btn-outline:hover {
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* Контраст кнопок в модалке "Должности и отделы" (светлая тема) */
+#references-modal .btn-outline {
+    color: #0f172a;
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+#references-modal .btn-outline:hover {
+    color: #0f172a;
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+#database-page .db-overview-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+#database-page .db-overview-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+#database-page .db-overview-card h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+#database-page .db-overview-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+#database-page .db-hint-text {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .security-modal-content {
+        max-width: 95vw;
+        margin: 1rem;
+    }
+    
+    .security-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .security-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .database-security {
+        grid-template-columns: 1fr;
+    }
+    
+    .network-security {
+        grid-template-columns: 1fr;
+    }
+    
+    .compliance-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .security-actions {
+        flex-direction: column;
+    }
+    
+    .security-actions .btn {
+        flex: none;
+    }
+}
+
+/* Стили для логов безопасности */
+.logs-content {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: grid;
+    grid-template-columns: 80px 1fr 150px 30px;
+    gap: 1rem;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    align-items: center;
+}
+
+.log-entry.success {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: var(--success-color);
+}
+
+.log-entry.warning {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: var(--warning-color);
+}
+
+.log-entry.info {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--primary-color);
+}
+
+.log-time {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.log-event {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.log-user {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.log-status i {
+    font-size: 1rem;
+}
+
+.log-entry.success .log-status i {
+    color: var(--success-color);
+}
+
+.log-entry.warning .log-status i {
+    color: var(--warning-color);
+}
+
+.log-entry.info .log-status i {
+    color: var(--primary-color);
+}
+
+/* Анимации для уведомлений */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+#login-modal .modal-content {
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+#login-modal .modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 15px;
+    padding: 2px;
+    background: var(--gradient-primary);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+}
+
+#login-modal .modal-header {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    border-bottom: none;
+}
+
+#login-modal .modal-header h3 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+#login-modal .close-btn {
+    color: white;
+}
+
+#login-modal .close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+#login-modal .form {
+    padding: 2rem;
+}
+
+#login-modal .form-group input {
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    cursor: text;
+    pointer-events: auto;
+}
+
+#login-modal .form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+}
+
+#login-modal .password-wrap {
+    position: relative;
+}
+
+#login-modal .password-wrap input {
+    padding-right: 45px;
+}
+
+#login-modal .btn-login-submit {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+}
+
+/* Дополнительные стили для исправления проблем с полями ввода */
+#login-modal .form-group {
+    position: relative;
+    z-index: 10;
+}
+
+#login-modal .form-group label {
+    position: relative;
+    z-index: 11;
+    pointer-events: none;
+}
+
+#login-modal .form-group input {
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 12;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    cursor: text;
+    pointer-events: auto;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+#login-modal .form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+    transform: translateY(-1px);
+    z-index: 13;
+}
+
+#login-modal .form-group input:hover {
+    border-color: var(--primary-color);
+}
+
+#login-modal .form-group input:disabled {
+    background: var(--background-color);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+#login-modal .btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+#login-modal .btn-primary:hover {
+    background: var(--gradient-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+#login-submit-btn,
+#login-modal .btn-login-submit {
+    background: var(--gradient-primary) !important;
+    color: #fff !important;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 0;
+    box-shadow: 0 4px 16px var(--shadow-color);
+    text-align: center;
+    display: block;
+    width: 100% !important;
+    margin: 1rem 0 0 0 !important;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s, transform .15s;
+}
+#login-submit-btn:hover, #login-submit-btn:focus,
+#login-modal .btn-login-submit:hover,
+#login-modal .btn-login-submit:focus {
+    background: var(--gradient-secondary) !important;
+    box-shadow: 0 8px 24px var(--shadow-color);
+    transform: scale(1.03) translateY(-2px);
+    outline: none;
+    color: #fff;
+    opacity: 0.95;
+}
+
+
+/* Стили для страниц ошибок и успехов */
+.errors-grid, .success-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.error-card, .success-card {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.error-card:hover, .success-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.error-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--error-color);
+}
+
+.success-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--success-color);
+}
+
+.error-icon, .success-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.error-icon {
+    background: linear-gradient(135deg, var(--error-color), #ff7875);
+    color: white;
+}
+
+.success-icon {
+    background: linear-gradient(135deg, var(--success-color), #73d13d);
+    color: white;
+}
+
+.error-card h3, .success-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.error-card p, .success-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.error-severity, .success-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.error-severity.high {
+    background: rgba(255, 77, 79, 0.1);
+    color: var(--error-color);
+    border: 1px solid rgba(255, 77, 79, 0.3);
+}
+
+.error-severity.medium {
+    background: rgba(250, 173, 20, 0.1);
+    color: var(--warning-color);
+    border: 1px solid rgba(250, 173, 20, 0.3);
+}
+
+.error-severity.low {
+    background: rgba(24, 144, 255, 0.1);
+    color: #1890ff;
+    border: 1px solid rgba(24, 144, 255, 0.3);
+}
+
+.success-status.completed {
+    background: rgba(82, 196, 26, 0.1);
+    color: var(--success-color);
+    border: 1px solid rgba(82, 196, 26, 0.3);
+}
+
+/* Стили для модальных окон деталей */
+.modal-body {
+    padding: 1.5rem;
+}
+
+/* Отклики на вакансии */
+.vacancy-response-card {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background: var(--surface-color);
+}
+.vacancy-response-card.response-accepted {
+    border-left: 4px solid var(--success-color);
+}
+.vacancy-response-card.response-rejected {
+    border-left: 4px solid var(--text-secondary);
+}
+.vacancy-response-card .response-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+.vacancy-response-card .response-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.vacancy-response-card .response-status {
+    font-size: 0.85rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+.vacancy-response-card .response-status-pending {
+    background: var(--accent-color);
+    color: #fff;
+}
+.vacancy-response-card .response-status-accepted {
+    background: var(--success-color);
+    color: #fff;
+}
+.vacancy-response-card .response-status-rejected {
+    background: var(--text-secondary);
+    color: #fff;
+}
+.vacancy-response-card .response-details {
+    margin-bottom: 0.75rem;
+}
+.vacancy-response-card .response-details .detail-item {
+    margin-bottom: 0.35rem;
+}
+.vacancy-response-card .response-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+.vacancy-response-card .response-actions .btn {
+    min-height: 2.25rem;
+}
+
+/* Настройки профиля */
+.profile-modal-content {
+    max-width: 480px;
+}
+
+.profile-modal-body {
+    padding: 0 1.5rem 1.5rem;
+}
+
+.profile-section {
+    margin-bottom: 2rem;
+}
+
+.profile-section:last-child {
+    margin-bottom: 0;
+}
+
+.profile-section h4 {
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.profile-section h4 i {
+    color: var(--primary-color);
+}
+
+.profile-section .form {
+    padding: 0;
+}
+
+.profile-section .form-group {
+    margin-bottom: 1rem;
+}
+
+.profile-role-display {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+/* Учёт слётов и приглашения */
+.invitations-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.invitations-section h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.invitations-section h3 i {
+    color: var(--primary-color);
+}
+
+.invitations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.invitation-item {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.invitation-item.unread {
+    border-left: 4px solid var(--primary-color);
+}
+
+.invitation-message {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.invitation-meta {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.invitations-empty {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Назначение сотрудников на слёты */
+.flight-card .flight-employee-select {
+    width: 160px;
+    margin-right: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.8rem;
+}
+
+#flights-page .flight-assign {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+#flights-page #add-flight {
+    display: none;
+}
+
+/* Отгулы и отпуска */
+.leave-type-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.leave-type-отгул .leave-type-badge {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--primary-color);
+}
+
+.leave-type-отпуск .leave-type-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+}
+
+.leave-type-декрет .leave-type-badge {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+}
+
+.leave-type-больничный .leave-type-badge {
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+/* Корпоративная информация */
+.corporate-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.corporate-section:last-child {
+    border-bottom: none;
+}
+
+.corporate-section h3 {
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.corporate-section h3 i {
+    color: var(--primary-color);
+}
+
+.corporate-section .section-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.section-actions {
+    margin-bottom: 0.75rem;
+}
+
+.corporate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.corporate-item {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.corporate-item-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.corporate-item-header strong {
+    flex: 1;
+    min-width: 0;
+}
+
+.corporate-date {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.corporate-item-content {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+}
+
+.corporate-empty {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Кнопка «Редактировать» в Управление аккаунтами — видимый фон и контур */
+#accounts-list .btn-outline,
+#accounts-list .account-edit {
+    background: var(--surface-color) !important;
+    color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
+}
+#accounts-list .btn-outline:hover,
+#accounts-list .account-edit:hover {
+    background: rgba(30, 58, 138, 0.08) !important;
+    border-color: var(--primary-dark) !important;
+    color: var(--primary-dark) !important;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.corporate-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.corporate-attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.corporate-attachment:hover {
+    text-decoration: underline;
+}
+
+.corporate-attachment-img {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.corporate-attachment-img img {
+    display: block;
+    max-width: 120px;
+    max-height: 90px;
+    object-fit: cover;
+}
+
+.corporate-attachment-file {
+    padding: 0.35rem 0.5rem;
+    background: rgba(30, 58, 138, 0.08);
+    border-radius: 6px;
+}
+
+.error-detail, .success-detail {
+    margin-bottom: 1.5rem;
+}
+
+.error-detail h4, .success-detail h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.error-detail p, .success-detail p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.solution-steps, .feature-list {
+    background: var(--background-color);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.solution-steps h5, .feature-list h5 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.solution-steps ul, .feature-list ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.solution-steps li, .feature-list li {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.tech-tag {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
